@@ -92,7 +92,7 @@ st.markdown(f"""
     border-radius: 10px; padding: 15px;}}
 [data-testid="stMetricValue"] {{color: {SLATE} !important;}}
 [data-testid="stExpander"] details {{background-color: {IVORY}; border-color: {BORDER};}}
-.block-container {{padding-top: 4.5rem; padding-bottom: 3rem;}}
+.block-container {{padding-top: 4rem; padding-bottom: 3rem;}}
 .wp-eyebrow {{font-size: .76rem; font-weight: 700; letter-spacing: .12em; color: #50683B;}}
 .wp-action {{background: {IVORY}; border: 1px solid {BORDER}; border-left: 5px solid {BLUE};
     border-radius: 8px; padding: 1rem; color: {SLATE};}}
