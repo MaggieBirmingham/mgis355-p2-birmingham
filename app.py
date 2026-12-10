@@ -640,7 +640,7 @@ def inspection_recommendation(row, today=None):
     probability, threshold = row.get(PROB), row.get("threshold")
     assessable = pd.notna(probability) and pd.notna(threshold)
     flagged = assessable and probability >= threshold
-    recent = valid_date and report.normalize() >= today - pd.DateOffset(years=2)
+    recent = valid_date and report.normalize() >= today - pd.DateOffset(years=15)
     if not valid_date or not valid_status:
         note = "Report date or reported condition is missing, invalid or unrecognized. "
         if not assessable:
@@ -650,26 +650,29 @@ def inspection_recommendation(row, today=None):
         return action, color, note + "Recommendation uses the model probability and country threshold only."
     if status == "Non-Functional":
         if recent:
-            return "Refer for repair assessment", INSPECT, "Non-functionality was reported within the past two years; refer for repair assessment regardless of predicted risk."
-        return "Prioritize reassessment", AMBER, "The last non-functional report is more than two years old; verify whether the point has since been repaired."
+            return "Refer for repair assessment", INSPECT, "Non-functionality was reported within the past 15 years; refer for repair assessment regardless of predicted risk."
+        return "Prioritize reassessment", AMBER, "The last non-functional report is more than 15 years old; verify whether the point has since been repaired."
     if status == "Functional, needs repair":
         note = "The last report documented a functioning point that needed repair."
         if not recent:
-            note += " The report is over two years old; verify the maintenance need before acting."
+            note += " The report is over 15 years old; verify the maintenance need before acting."
         return "Maintenance assessment", AMBER, note
     if status == "Non-Functional, dry season":
         note = "The last report attributed non-functionality to the dry season. Reassess when water is expected."
         if not recent:
-            note += " The report is over two years old."
+            note += " The report is over 15 years old."
         return "Seasonal monitoring", AMBER, note
-    if recent:  # Functional within the past two years
-        return "Defer inspection", "#50683B", "The point was reported functional within the past two years; defer routine inspection under this policy."
+    if recent:  # Functional within the past 15 years
+        if not assessable:
+            return "Manual review", GREY, "The point was reported functional within the past 15 years, but no supported model prediction is available."
+        if flagged:
+            return "Prioritize inspection", INSPECT, "Although the point was reported functional within the past 15 years, its predicted risk meets the country inspection threshold."
+        return "Defer inspection", "#50683B", "The point was reported functional within the past 15 years and its predicted risk is below the country inspection threshold."
     if not assessable:
-        return "Manual review", GREY, "The last functional report is more than two years old and no supported model prediction is available."
+        return "Manual review", GREY, "The last functional report is more than 15 years old and no supported model prediction is available."
     if flagged:
-        return "Prioritize reassessment", AMBER, "Predicted risk meets the country threshold and the last functional report is more than two years old."
-    return "Lower inspection priority", "#50683B", "Predicted risk is below the country threshold; the last functional report is more than two years old."
-
+        return "Prioritize reassessment", AMBER, "Predicted risk meets the country threshold and the last functional report is more than 15 years old."
+    return "Lower inspection priority", "#50683B", "Predicted risk is below the country threshold; the last functional report is more than 15 years old."
 
 def render_report_aware_action(row):
     action, color, reason = inspection_recommendation(row)
@@ -3039,7 +3042,7 @@ def render_limitations():
         f'recorded Non-Functional target. Individual '
         f'inspection assessments also consider the '
         f'latest reported condition and whether the '
-        f'report is within the past two years.'
+        f'report is within the past 15 years.'
 
         f'</div>'
 

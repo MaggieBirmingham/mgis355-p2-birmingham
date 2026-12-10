@@ -1,18 +1,13 @@
 
 # Model Card | Water Point Functionality Prediction
 
-**Author:** Maggie Birmingham  
-**Course:** MGIS 355 — Business Intelligence  
-**Project:** Project 2 | Predictive Modeling  
-
----
 
 ## 1. Decision & Objective
 
 **Decision and User:**  
 Water Infrastructure Organizations, NGOs, and local governments have to decide which water points to prioritize for inspection. The model predicts which individual water points are likely non-functional, helping allocate limited resources across Kenya, Tanzania, and Uganda. The decision is made per water point whenever organizations are planning inspections.
 
-**Unit of Prediction:**  
+**Grain:**  
 One row per water point.
 
 **Target:**  
@@ -24,21 +19,27 @@ One row per water point.
 - **Excluded:** "Functional, not in use", 
   "Abandoned/Decommissioned", "Others"
 
+Some statuses were excluded because they were not relevant to the business decision. For example, providing more resources to unused/abandoned water points would be counter intuitive.
 ---
 
 ## 2. Data & Features
 
+**Source**
+Water Point Data Exchange Plus (WPDx+)
+(https://data.waterpointdata.org/dataset/Water-Point-Data-Exchange-Plus-WPdx-/eqje-vguj/data)
+
 **Data Overview**
 
-| Attribute | Description |
+| Dataset | Description |
 | :--- | :--- |
-| Source | Water Point Data Exchange (WPDx) |
 | Original Dataset | 440,270 rows |
 | Reduced Dataset | 138,238 rows |
 | Cleaned Dataset | 78,583 rows |
 | Modeling Dataset | 63,425 rows |
-| Date Range  | October 27, 1978 – December 7, 2025 |
-| Data Type | Real |
+
+**Date Range:** October 27, 1978 – December 7, 2025
+
+**Data Type:** Real
 
 **Included Features**
 
@@ -79,22 +80,14 @@ One row per water point.
 | `#install_year`, `#report_date` | Used to derive water point age rather than as independent predictors |
 | `#clean_adm3` | Very specific attribute, not included due to overfitting concern|
 
+Certain water point technologies were excluded including: "Rope and bucket" and "Missing/Unknown." The business question, "Should we prioritize sending resources to this water pump?," implies that it can benefit from an organization's resources. Rope and buckets systems are a basic, non mechanical system that may not benefit from specialized repair resources. Water points with unknown technologies were excluded because it could not be determined if they fell within the intended scope of the inspection program. 
 
 ---
 
 ## 3. Model Development & Evaluation
 
-**Data Split**
+**Data Split:** Random, stratified 70/30 split (random state 42); 39,850 training observations after downsampling and 23,575 testing observations. A random split was selected because the model predicts water point functionality not future failure. Uganda's training observations were limited (20,000) to prevent the model from being overly influenced by one country.
 
-| Attribute | Description |
-| :--- | :--- |
-| Split Method | Random, stratified 70/30 split |
-| Training Set | 39,850 observations (after downsampling) |
-| Testing Set | 23,575 observations |
-| Random State | 42 |
-
-**Rationale:**  
-A random split was selected because the model predicts water point functionality not future failure. Stratification preserved target class proportions across training and testing sets. Uganda's training observations were limited (20,000) to prevent the model from being overly influenced by one country.
 
 **Baseline:**  
 A majority-class classifier that always predicts class 0 (Low priority inspection). This achieved a 58.59% accuracy but failed to identify any non-functional water points.
@@ -116,7 +109,7 @@ A majority-class classifier that always predicts class 0 (Low priority inspectio
 
 
 **Model Selection:**  
-The Expanded Random Forest (0.5) with 18 predictors was selected because it outperformed all other models across the evaluation metrics. It improved test accuracy by 24.92 percentage points compared to the baseline and achieved a ROC AUC of 0.8976. It also had the highest recall, which is important given the consequences of missing non-functional water points.
+The Expanded Random Forest with 18 predictors was selected because it outperformed all other models across the evaluation metrics. It improved test accuracy by 24.92 percentage points compared to the baseline and achieved a AUC of 0.8976. It also had the highest recall, which is important given the consequences of missing non-functional water points.
 
 ---
 
@@ -148,9 +141,7 @@ Cost = (1 × False Positives) + (3 × False Negatives)
 ## 5. Limitations & Appropriate Use
 
 **Where the Model Is Weakest:**  
-The model's performance varies across countries, even after adjusting thresholds.
-
-Arguably the weakest point, Uganda has the lowest recall, with 25.46% of non-functional water points not being flagged. Another weak point is Tanzania with the lowest precision, meaning about 39% of its flags would not identify a non-functional water point.
+The model's performance varies across countries, even after adjusting thresholds. Arguably the weakest point, Uganda. It has the lowest recall, with 25.46% of non-functional water points not being flagged. Another weak point is Tanzania with the lowest precision, meaning about 39% of its flags would not identify a non-functional water point.
 
 **Do Not Use It For:**
 - Predicting when a functional water point will fail.
