@@ -29,14 +29,9 @@ Recall = TP / (TP + FN)
 
 Recall = 8,365 / (8,365 + 1,397)
 
-Recall = 85.69%
+Recall = 85.7%
 
-| Source | Recall |
-| :--- | ---: |
-| Verified value | 85.7% |
-| App.py value | 85.7% |
-
-**Result:** The notebook reproduces the same recall value, 85.7%, as my independant check did. 
+**Result:** The app generates the same recall value, 85.7%, as my independant check did. 
 
 ### Verification 2: Total Relative Mistake Cost
 
@@ -49,11 +44,6 @@ Total Mistake Cost = (FP × 1) + (FN × 3)
 Total Mistake Cost = (3,553 × 1) + (1,397 × 3)
 
 Total Mistake Cost = 7,744
-
-| Source | Relative Mistake Cost |
-| :--- | ---: |
-| Verified value | 7,744 |
-| App.py value | 7,744 |
 
 **Result:** The app generates the same cost, 7,744, as my independant check.
 
