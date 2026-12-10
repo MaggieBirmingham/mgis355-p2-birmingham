@@ -41,46 +41,12 @@ Water Point Data Exchange Plus (WPDx+)
 
 **Data Type:** Real
 
-**Included Features**
+| Known at Prediction Time? | Included or Excluded | Features |
+| :---: | :---: | :--- |
+| Yes | Included | `water_point_age`, `local_population_1km`, `#distance_to_town`, `#distance_to_city`, `#distance_to_primary_road`, `#distance_to_secondary_road`, `#distance_to_tertiary_road`, `is_urban`, `#lat_deg`, `#lon_deg`, `#water_tech_clean`, `#management_clean`, `#water_source_clean`, `#clean_country_name`, `#clean_adm1`, `#clean_adm2`, `#water_source_category`, `#water_tech_category` |
+| Yes | Excluded | `#rehab_year`, `#pay_clean`, `#wpdx_id`, `location_id`, `#facility_type`, `usage_capacity`, `recommended_capacity`, `latest_record`, `#install_year`, `#report_date`, `#clean_adm3` |
+| No | Excluded | `#status_clean`, `pressure_score`, `crucialness_score` |
 
-| Feature | Description | Known at Prediction Time? |
-| :--- | :--- | :---: |
-| `water_point_age` | Years between installation and report| Yes |
-| `local_population_1km` | Population within 1 km | Yes |
-| `#distance_to_town` | Distance to nearest town | Yes |
-| `#distance_to_city` | Distance to nearest city | Yes |
-| `#distance_to_primary_road` | Distance to primary road | Yes |
-| `#distance_to_secondary_road` | Distance to secondary road | Yes |
-| `#distance_to_tertiary_road` | Distance to tertiary road | Yes |
-| `is_urban` | Urban or rural designation | Yes |
-| `#lat_deg` | Latitude | Yes |
-| `#lon_deg` | Longitude | Yes |
-| `#water_tech_clean` | Specific water point technology | Yes |
-| `#management_clean` | Management structure | Yes |
-| `#water_source_clean` | Specific water source | Yes |
-| `#clean_country_name` | Country | Yes |
-| `#clean_adm1` | Primary administrative division | Yes |
-| `#clean_adm2` | Secondary administrative division | Yes |
-| `#water_source_category` | General water source category | Yes |
-| `#water_tech_category` | General technology category | Yes |
-
-**Excluded Features**
-
-| Feature | Reason for Exclusion |
-| :--- | :--- |
-| `#status_clean` | Directly defines the target; data leakage |
-| `pressure_score` | Leakage; depends on current functionality and assigned users |
-| `crucialness_score` | Leakage; calculation depends on water point functionality |
-| `#rehab_year` | Excessive missing values (99.94%) |
-| `#pay_clean` | Excessive missingness across countries (59.46%) |
-| `#wpdx_id`, `location_id` | Unique identifiers|
-| `#facility_type` | Excluded in favor of more detailed variables |
-| `usage_capacity`, `recommended_capacity` | Capacity information is represented by water point technology|
-| `latest_record` | Constant across all observations|
-| `#install_year`, `#report_date` | Used to derive water point age rather than as independent predictors |
-| `#clean_adm3` | Very specific attribute, not included due to overfitting concern|
-
-Certain water point technologies were excluded including: "Rope and bucket" and "Missing/Unknown." The business question, "Should we prioritize sending resources to this water pump?," implies that it can benefit from an organization's resources. Rope and buckets systems are a basic, non mechanical system that may not benefit from specialized repair resources. Water points with unknown technologies were excluded because it could not be determined if they fell within the intended scope of the inspection program. 
 
 ---
 
