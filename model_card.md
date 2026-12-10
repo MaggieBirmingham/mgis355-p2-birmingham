@@ -20,6 +20,7 @@ One row per water point.
   "Abandoned/Decommissioned", "Others"
 
 Some statuses were excluded because they were not relevant to the business decision. For example, providing more resources to unused/abandoned water points would be counter intuitive.
+
 ---
 
 ## 2. Data & Features
@@ -65,12 +66,7 @@ A majority-class classifier that always predicts class 0 (Low priority inspectio
 | Accuracy | 58.59% | **83.51%** | 79.00% |
 | Recall | 0.00% | 70.91% | **85.69%** |
 | Precision | N/A | **86.86%** | 70.19% |
-| F1 Score | 0.0000 | **0.7808** | 0.7717 |
 | ROC AUC | 0.5000 | **0.8976** | **0.8976** |
-| Non-Functional Points Identified | 0 | 6,922 | **8,365** |
-| Non-Functional Points Missed | 9,762 | 2,840 | **1,397** |
-| Unnecessary Inspections | 0 | 1,047 | 3,553 |
-| Total Recommended Inspections | 0 | 7,969 | 11,918 |
 | Total Mistake Cost | 29,286 | 9,567 | **7,744** |
 
 
@@ -89,10 +85,7 @@ The Expanded Random Forest with 18 predictors was selected because it outperform
 | False Negative (FN) | Failing to prioritize a non-functional water point, potentially prolonging a community's lack of access to water. | 3x as costly as a FP |
 
 **Cost Assumptions:**  
-A false negative is assumed to be three times as costly as a false positive. This is because we would rather additional unnecessary inspections rather than overlooking non-functional water points. Even if the water point is functional an inspection still provides value while leaving a community without water can be detrimental. These are decided relative costs.
-
-**Total Mistake Cost:**  
-Cost = (1 × False Positives) + (3 × False Negatives)
+A false negative is assumed to be three times as costly as a false positive because additional unnecessary inspections are favored rather than overlooking non-functional water points. Even if the water point is functional an inspection still provides value while leaving a community without water can be detrimental.
 
 **Selected Threshold:**  
 | Country | Threshold | Recall | Precision | Total Mistake Cost |
