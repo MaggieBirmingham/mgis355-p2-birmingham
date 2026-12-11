@@ -734,7 +734,7 @@ def render_assessment_panel(data):
     missing = int(row[model_features].isna().sum())
     if missing and pd.notna(probability):
         st.caption(f"{missing} missing model inputs were handled using saved training medians or the unknown category.")
-    st.caption("Risk is the model output; the inspection recommendation is a separate, unvalidated operational suggestion using the last reported condition and a two-year recency cutoff. Neither confirms current functionality.")
+    st.caption("Risk is the model output; the inspection recommendation is a separate, unvalidated operational suggestion using the last reported condition and a fifteen-year recency cutoff. Neither confirms current functionality.")
 
 
 # Detailed profile follows the table and uses the shared selection state.
@@ -783,7 +783,7 @@ def render_detailed_profile(data):
             missing = int(row[model_features].isna().sum())
             if missing:
                 st.caption(f"{missing} missing model inputs were handled using saved training preprocessing.")
-        st.caption("Recommendation considers the last reported condition and a two-year recency cutoff. Doen't confirm current functionality.")
+        st.caption("Recommendation considers the last reported condition and a fifteen-year recency cutoff. Doen't confirm current functionality.")
     with right:
         groups = [
             ("Location & infrastructure", [

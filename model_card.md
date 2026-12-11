@@ -48,6 +48,7 @@ Water Point Data Exchange Plus (WPDx+)
 | Yes | Excluded | `#rehab_year`, `#pay_clean`, `#wpdx_id`, `location_id`, `#facility_type`, `usage_capacity`, `recommended_capacity`, `latest_record`, `#install_year`, `#report_date`, `#clean_adm3` |
 | No | Excluded | `#status_clean`, `pressure_score`, `crucialness_score` |
 
+Rehabilitation year and payment structure were excluded due to missingness. WPDx ID and location ID are identifiers. Facility type and capacity are represented by other predictors, and latest record is constant. Installation year and report date were used to derive water point age. The third administrative division was excluded due to overfitting concerns. Reported functionality, pressure score, and crucialness score were all excluded to prevent leakage.
 
 ---
 
